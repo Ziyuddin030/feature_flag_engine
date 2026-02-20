@@ -26,5 +26,27 @@ RSpec.describe FeatureFlagEvaluator do
         subject.enabled?(key: "unknown_feature", context: context)
       }.to raise_error(FeatureNotFoundError)
     end
+
+    it "prioritizes user override over group override" do
+      FeatureOverride.create!(
+        feature: feature,
+        level: "group",
+        subject_id: "10",
+        enabled: false
+      )
+
+      FeatureOverride.create!(
+        feature: feature,
+        level: "user",
+        subject_id: "5",
+        enabled: true
+      )
+
+      context = EvaluationContext.new(user_id: "5", group_id: "10")
+
+      expect(
+        subject.enabled?(key: "new_feature", context: context)
+      ).to eq(true)
+    end
   end
 end
