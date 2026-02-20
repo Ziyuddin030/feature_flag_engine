@@ -16,6 +16,10 @@ require 'simplecov'
 SimpleCov.start 'rails' do
   minimum_coverage 80
   add_filter '/spec/'
+  # Exclude Rails boilerplate that has no app logic to test
+  add_filter 'app/controllers/application_controller.rb'
+  add_filter 'app/jobs/application_job.rb'
+  add_filter 'app/mailers/application_mailer.rb'
 end
 # See https://rubydoc.info/gems/rspec-core/RSpec/Core/Configuration
 RSpec.configure do |config|
